@@ -58,8 +58,10 @@ class _TodoListState extends State<TodoList> {
   //Navigate to edit Note
   Future<void> navigateToEdite(Map item) async{
     final route = MaterialPageRoute(builder: (context) => AddTodo(todo: item,),);
-    await Navigator.push(context, route);
-    getNotes();
+    final result = await Navigator.push(context, route);
+    if(result != null && result){
+      getNotes();
+    }
   }
 
   @override

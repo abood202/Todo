@@ -65,7 +65,7 @@ class _AddTodoState extends State<AddTodo> {
 
     if(response.statusCode == 200){
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Note Update")));
-      Navigator.pop(context);
+      Navigator.pop(context,true);
     }else{
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Some Thing want wrong")));
     }
